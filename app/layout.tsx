@@ -6,7 +6,6 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { translations } from "@/data/translations";
 import { getBasePath } from "@/utils/getBasePath";
-import { getAssetPath } from "@/utils/getAssetPath";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +18,11 @@ const geistMono = Geist_Mono({
 });
 
 const meta = translations.de.metadata;
+const SEO_TITLE =
+  "BAZ Coiffeur Zürich Oerlikon – Damen, Herren & Kinder Friseur | Barber";
+
+const SEO_DESCRIPTION =
+  "BAZ Coiffeur & Friseur an der Franklinstrasse 5 in 8050 Zürich Oerlikon (nahe Bahnhof Oerlikon). Damen-, Herren- & Kinderhaarschnitte, Barber, Bartpflege, Mèches, Haare färben & Fadentechnik. Hairdresser & Barber in Zurich Oerlikon.";
 
 export const metadata: Metadata = {
     publisher: "BAZ Coiffeur",
@@ -28,20 +32,77 @@ export const metadata: Metadata = {
       noarchive: true,
     },
   metadataBase: new URL(getBasePath()),
-  title: meta.title,
-  description: meta.desc, 
-  keywords: ["Coiffeur", "Zürich Oerlikon", "Haarschnitt", "Barber", "BAZ Coiffeur", "Franklinstrasse"],
+  alternates: {
+    canonical: "./",
+  },
+  title: {
+    default: SEO_TITLE,
+    template: "%s | BAZ Coiffeur Zürich Oerlikon",
+  },
+  description: SEO_DESCRIPTION,
+  keywords: [
+    // Marke & Varianten
+    "BAZ Coiffeur",
+    "BAZ Friseur",
+    "BAZ Coiffeur Zürich",
+    "BAZ Coiffeur Oerlikon",
+    "BAZ Barber Oerlikon",
+    // Standort & Nähe (Zürich Oerlikon / 8050)
+    "Coiffeur Zürich Oerlikon",
+    "Friseur Zürich Oerlikon",
+    "Coiffeur Oerlikon",
+    "Friseur Oerlikon",
+    "Coiffeur Bahnhof Oerlikon",
+    "Coiffeur Franklinstrasse 5",
+    "Coiffeur Franklinstrasse Zürich",
+    "Coiffeur 8050 Zürich",
+    "Friseur 8050 Zürich",
+    "Coiffeur in der Nähe Oerlikon",
+    "Coiffeursalon Zürich Nord",
+    // Herren & Barber
+    "Herrencoiffeur Zürich Oerlikon",
+    "Herrenfriseur Oerlikon",
+    "Herrenhaarschnitt Zürich Oerlikon",
+    "Barber Shop Zürich Oerlikon",
+    "Barber Oerlikon",
+    "Bartpflege Zürich Oerlikon",
+    "Fade Haarschnitt Zürich",
+    "Augenbrauen zupfen Faden Zürich",
+    "Fadentechnik Zürich Oerlikon",
+    // Damen & Kinder
+    "Damencoiffeur Zürich Oerlikon",
+    "Damenfriseur Oerlikon",
+    "Damenhaarschnitt Zürich Oerlikon",
+    "Mèches Zürich Oerlikon",
+    "Strähnen und Balayage Oerlikon",
+    "Haare färben Zürich Oerlikon",
+    "Föhnen und Styling Oerlikon",
+    "Kindercoiffeur Zürich Oerlikon",
+    "Kinderfriseur Oerlikon",
+    // Englisch (Expats / International)
+    "Hairdresser Zurich Oerlikon",
+    "Hair salon Zurich Oerlikon",
+    "Barber Zurich 8050",
+    "Men's haircut Oerlikon",
+    "Women's hairdresser Zurich",
+    // Arabisch
+    "حلاق زيورخ",
+    "حلاق أورليكون",
+    "صالون حلاقة زيورخ",
+    "حلاق رجالي زيورخ",
+    "كوافير زيورخ",
+  ],
   authors: [{ name: "BAZ Coiffeur" }],
   openGraph: {
-    title: meta.title,
-    description: meta.desc,
-    url: getBasePath(), // Passe dies an deine finale Domain an
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    url: getBasePath(),
     siteName: "BAZ Coiffeur",
     locale: "de_CH",
     type: "website",
     images: [
       {
-        url: "/images/salon-main.jpeg", // Pfad zu deinem Bild im public-Ordner
+        url: "/images/salon-main.jpeg",
         width: 1200,
         height: 630,
         alt: meta.title,
@@ -64,7 +125,12 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HairSalon",
-    name: "BAZ Coiffeur",
+    name: "BAZ Coiffeur",alternateName: [
+      "BAZ Friseur",
+      "BAZ Coiffeur Zürich Oerlikon",
+      "BAZ Barber Oerlikon",
+    ],
+    description: SEO_DESCRIPTION,
     image: getBasePath("/images/salon-main.jpeg"), // Absolute URL empfohlen für Schema.org
     telephone: "+41438172525",
     url: getBasePath(),
@@ -72,6 +138,7 @@ export default function RootLayout({
       "@type": "PostalAddress",
       streetAddress: "Franklinstrasse 5",
       addressLocality: "Zürich",
+      addressRegion: "ZH",
       postalCode: "8050",
       addressCountry: "CH",
     },
@@ -79,6 +146,62 @@ export default function RootLayout({
       "@type": "GeoCoordinates",
       latitude: 47.4115, // Optional: Koordinaten für Oerlikon
       longitude: 8.5442,
+    },
+    areaServed: [
+      { "@type": "City", name: "Zürich" },
+      { "@type": "Place", name: "Zürich Oerlikon" },
+      { "@type": "Place", name: "Zürich Nord" },
+      { "@type": "Place", name: "Seebach" },
+      { "@type": "Place", name: "Schwamendingen" },
+    ],
+    knowsLanguage: ["de", "en", "ar"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Coiffeur & Barber Dienstleistungen",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Herrenhaarschnitt & Barber",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Bartpflege & Rasur",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Damenhaarschnitt, Föhnen & Styling",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Mèches, Strähnen & Haare färben",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Kinderhaarschnitt",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Augenbrauen zupfen mit Fadentechnik",
+          },
+        },
+      ],
     },
     openingHoursSpecification: [
       {
