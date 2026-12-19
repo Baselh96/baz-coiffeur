@@ -138,3 +138,29 @@ Die Hauptnavigation umfasst die Seiten **Home**, **Galerien**, **Kontakt** sowie
     2. **Sitemap & Robots:** Automatische Generierung von `sitemap.xml` und `robots.ts` via Next.js.
     3. **Performance:** Bildoptimierung über `next/image` für schnelle Ladezeiten und ein starkes Google-Ranking.
     4. **Structured Data (Schema.org):** Einbindung von `HairSalon` JSON-LD Daten (Adresse, Öffnungszeiten, Geo-Koordinaten) für perfekte Google-Indexierung.
+
+
+7. Terminbuchung & Salon-Verwaltung (Geplantes Feature)
+
+    **Zielsetzung**
+
+    Erweiterung der Website um ein integriertes Online-Buchungssystem im bestehenden Design (inkl. Dark Mode und Mehrsprachigkeit: DE, EN, AR), über das Kunden freie Zeitfenster einsehen und Termine reservieren können, während dem Salon eine geschützte Verwaltungsansicht zur Verfügung steht.
+
+    **Geplante Seiten & Funktionen**
+     1. **Kundenansicht (`/termin`)**
+        - **Interaktiver Kalender & Zeitslots:**
+        - Automatische Berücksichtigung der Salon-Öffnungszeiten (Mo–Fr 09:00–19:00, Sa 09:00–18:00, So geschlossen).
+        - Echtzeit-Anzeige verfügbarer und bereits belegter Zeitfenster.
+        - **Buchungsformular:**
+        - **Pflichtangaben:** Gewünschtes Datum, Uhrzeit sowie Kontaktdaten (Name, Telefonnummer).
+        - **Optionale Angaben:** Auswahl der gewünschten Dienstleistung (z. B. Herren-/Damen-/Kinderhaarschnitt, Bartpflege, Mèches, Fadentechnik) sowie ein freies Notizfeld für individuelle Wünsche.
+        - **Buchungsbestätigung:** Übersichtliche Zusammenfassung mit Termin- und Standortdaten (`Franklinstrasse 5, 8050 Zürich`).
+
+    2. **Salon-Verwaltung (`/admin`)**
+        - **Zugangsschutz:** Authentifizierter Login-Bereich ausschließlich für den Salon-Inhaber.
+        - **Terminübersicht:** Tages- und Wochenansicht aller gebuchten Termine inklusive Service-Wunsch, Notizen und direkter Kontaktmöglichkeit (Telefon/WhatsApp).
+        - **Terminverwaltung:** Statusverwaltung (bestätigen, erledigt, stornieren zur erneuten Freigabe des Zeitslots) sowie manuelles Eintragen von telefonischen Terminen oder Laufkundschaft (Walk-ins).
+
+    **Technische Architektur**
+    - **Frontend:** Next.js (App Router, statischer Export), Tailwind CSS, konsistente Integration in `ThemeProvider` und `LanguageContext`.
+    - **Backend / Datenbank:** Cloud-Datenbank & Authentifizierung (z. B. Supabase mit Row Level Security) zur Echtzeit-Synchronisation der Zeitslots auf GitHub Pages.
