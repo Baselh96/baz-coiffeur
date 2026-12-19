@@ -5,10 +5,24 @@ import { Instagram } from "@/components/icons";
 import { SALON_DATA } from "@/data/salonData";
 import { Clock, MapPin, Phone, Car, Navigation } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
+import { useEffect, useState } from "react";
 
 export default function ContactContent() {
   const { t } = useLanguage();
+  const [showMap, setShowMap] = useState(false);
   const googleMapsUrl = `https://www.google.com/maps/place/${encodeURIComponent(SALON_DATA.address)}`;
+
+  // Beim Laden prüfen: Hat er schon mal zugestimmt?
+  useEffect(() => {
+    if (localStorage.getItem("google-maps-consent") === "true") {
+      setShowMap(true);
+    }
+  }, []);
+
+  const loadMap = () => {
+    localStorage.setItem("google-maps-consent", "true");
+    setShowMap(true);
+  };
 
   return (
     <div className="py-12 px-4 max-w-6xl mx-auto">
@@ -44,7 +58,8 @@ export default function ContactContent() {
                       {SALON_DATA.address}
                     </p>
                     <p className="text-[13px] text-black/50 dark:text-white/50 mt-1 flex items-center gap-1 group-hover:text-gold-custom transition">
-                      {t("contact.openInMaps")} <Navigation className="w-3 h-3" />
+                      {t("contact.openInMaps")}{" "}
+                      <Navigation className="w-3 h-3" />
                     </p>
                   </div>
                 </a>
@@ -92,7 +107,8 @@ export default function ContactContent() {
           {/* Öffnungszeiten Card */}
           <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl shadow-sm transition-all">
             <h2 className="text-2xl font-semibold text-neutral-900 dark:text-white mb-6 flex items-center gap-3">
-              <Clock className="text-gold-custom w-6 h-6" /> {t("contact.hoursTitle")}
+              <Clock className="text-gold-custom w-6 h-6" />{" "}
+              {t("contact.hoursTitle")}
             </h2>
 
             <div className="space-y-3 text-neutral-700 dark:text-neutral-300 text-sm">
@@ -120,15 +136,42 @@ export default function ContactContent() {
 
         {/* Rechte Spalte: Google Maps Embed */}
         <div className="bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden min-h-[450px] shadow-sm relative">
-          <iframe
-            title="BAZ Coiffeur Standorte"
-            width="100%"
-            height="100%"
-            style={{ border: 0, minHeight: "450px" }}
-            loading="lazy"
-            allowFullScreen
-            src="https://maps.google.com/maps?q=Franklinstrasse+5,+8050+Z%C3%BCrich&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          ></iframe>
+          {showMap ? (
+            <iframe
+              title="BAZ Coiffeur Standorte"
+              width="100%"
+              height="100%"
+              style={{ border: 0, minHeight: "450px" }}
+              loading="lazy"
+              allowFullScreen
+              src="https://maps.google.com/maps?q=Franklinstrasse+5,+8050+Z%C3%BCrich&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            />
+          ) : (
+            <div className="min-h-[450px] flex flex-col items-center justify-center text-center px-6 py-10">
+              <MapPin className="w-10 h-10 text-gold-custom mb-4" />
+              <p className="font-semibold text-neutral-900 dark:text-white">
+                Franklinstrasse 5, 8050 Zürich
+              </p>
+              <p className="text-sm text-neutral-500 mt-2 max-w-sm">
+                {t("contact.mapConsentText")}
+              </p>
+              <button
+                type="button"
+                onClick={loadMap}
+                className="mt-5 rounded-xl bg-gold-custom px-5 py-2.5 text-sm font-semibold text-black transition hover:opacity-90 cursor-pointer"
+              >
+                {t("contact.loadMap")}
+              </button>
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 text-xs text-neutral-500 underline underline-offset-4"
+              >
+                {t("contact.openInMaps")}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>

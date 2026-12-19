@@ -97,6 +97,9 @@ export const translations = {
       saturday: "Samstag",
       sunday: "Sonntag",
       closed: "Geschlossen",
+      mapConsentText:
+        "Mit Klick auf „Karte laden“ wird Google Maps geladen. Dabei werden Daten wie Ihre IP-Adresse an Google übertragen.",
+      loadMap: "Karte laden",
     },
   },
   en: {
@@ -196,6 +199,9 @@ export const translations = {
       saturday: "Saturday",
       sunday: "Sunday",
       closed: "Closed",
+      mapConsentText:
+        "By clicking “Load map”, Google Maps will be loaded. Data such as your IP address will be transferred to Google.",
+      loadMap: "Load map",
     },
   },
   ar: {
@@ -294,6 +300,9 @@ export const translations = {
       saturday: "السبت",
       sunday: "الأحد",
       closed: "مغلق",
+      mapConsentText:
+        "بالنقر على «تحميل الخريطة» سيتم تحميل خرائط Google. وسيتم نقل بيانات مثل عنوان IP الخاص بك إلى Google.",
+      loadMap: "تحميل الخريطة",
     },
   },
 };
