@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   },
  basePath: basePath,
   assetPrefix: basePath ? `${basePath}/` : "",
-  output: "export",
+  /* output: "export", */
   images: {
     unoptimized: true, // GitHub Pages unterstützt Next.js Image Optimization standardmäßig nicht
   },

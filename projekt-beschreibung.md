@@ -138,3 +138,125 @@ Die Hauptnavigation umfasst die Seiten **Home**, **Galerien**, **Kontakt** sowie
     2. **Sitemap & Robots:** Automatische Generierung von `sitemap.xml` und `robots.ts` via Next.js.
     3. **Performance:** Bildoptimierung über `next/image` für schnelle Ladezeiten und ein starkes Google-Ranking.
     4. **Structured Data (Schema.org):** Einbindung von `HairSalon` JSON-LD Daten (Adresse, Öffnungszeiten, Geo-Koordinaten) für perfekte Google-Indexierung.
+
+
+
+USER:
+Für den User habe ich folgende Services.
+Und die Services habe ich in Kategorien verteilt.
+Und für jedes Service habe ich die Dauer des Services eingetragen und bei manchen habe ich mehrere eingetragen, weil der Service auch lang dauern kann. Also kurz, mittel und lang.
+
+Also ich würde die Oberfläche so bauen: 
+1. Die Kategorie den Services in Accordinen darstellen und erst wenn man auf dem eine Kategorie klickt soll ihm die Services der Kategorie angezeigt werden und dann kann man den Service mit ein Button auswählen und wenn ein Service mehrere Dauers haben, dann soll man den Dauer auswählbar machen.
+
+Und wie soll dem User auch die Möglichkeit geben mehrere Services in einem Termin auswählen. 
+
+Für die Herren Services soll auch zwei Termine in der selben Uhrzeit möglich sein, da der Salon zwei Stühle hat und nur ein Damen Stuhl.
+
+Wie sollen die User auch die Möglichkeit geben, seine Termine anhand der eingetragen Name und Email zu finden und zu störnieren.
+
+
+Services:
+für Frauen:
+1. Damen - Haarschnitte & Stylings
+a. Damen - Styling (20 Min.)
+b. Damen - Waschen & Föhnen(15/20/30 Min.)
+c. Damen - Waschen, Schneiden & Föhnen(30/35/40 Min.)
+d. Damen - Cut & Go(10 Min.)
+e. Damen - Keratinbehandlung(3 Std.)
+
+
+2. Damen - Farbe & Coloration
+a. Damen - Mèches (Strähnen) Oberkopf (1 Std. 40 Min./ 2 Std. 20 Min./2 Std. 50 Min.)
+b. Damen - Färben ganzer Kopf, Schneiden & Föhnen (1 Std. 30 Min)
+c. Damen - Ansatzfarbe, Schneiden & Föhnen(1 Std. 5 Min./1 Std. 30 Min./1 Std. 15 Min.)
+
+e. Damen - Ansatzfarbe (1 Std. 30 Min)
+f. Damen - Tönung (1 Std. 30 Min)
+g. Damen - Tönung & Föhnen (1 Std. 30 Min)
+f. Damen - Färben ganzer Kopf & Föhnen (1 Std. 30 Min)
+
+3. Gesichtshaarentfernung Mit Wax
+a. Damen - Haarentfernung mit Fadentechnik - Augenbrauen (15 Min)
+
+4. Augenbrauen & Wimpernbehandlungen
+a. Augenbrauen färben & zupfen (20 Min)
+b. Augenbrauen zupfen (15 Min.)
+c. Augenbrauen Waxing (30 Min.)
+d. Wimpernlifting (1 Std.)
+e. Augenbrauenlifting (30/40/60 Min.)
+
+
+5. Manicure & Pedicure
+     a. Nagelmodellage - Neues Set mit Poligel (1 Std.)
+     b. Manicure (30 Min.)
+     c. Fingernägel lackieren mit Gellack (10 Min.)
+     d. Pedicure (1 Std.)
+     e. Nagelmodellage - Neues Set mit Acryl (1 Std.)
+     f. Nagelmodellage (20 Min.)
+     g. Zehnagelmodellage - Neues Set mit Acryl (1 Std.)
+     h. Express Manicure (20 Min.)
+     j. Express Pedicure (20 Min.)
+    k. Manicure & Pedicure mit Gellack / Shellac (1 Std.)
+    l. Pedicure mit Gellack / Shellac (1 Std. 30 Min.)
+    m. Paraffinbad - Hände (20 Min.)
+    n. Paraffinbad - Füsse (20 Min.)
+    o. Paraffinbad - Hände & Füsse (20 Min.)
+    p. Manicure mit Gellack / Shellac(1 Std.)
+    q. Manicure (1 Std.)
+
+5. Make-Up
+    a. Make-Up (45 Min.)
+
+für Herren:
+1. Herren - Haarschnitte & Stylings
+    a. Herren - Rasur (15 Min.)
+b. Herren - Bart Schneiden(20 Min.)
+c. Herren - Haarschnitt (25 Min.)
+d. Herren - Waschen, Schneiden & Föhnen (30 Min.)
+    e. Herren - Studenten bis 20 Jahre - Haarschnitt (30 Min.)
+
+1. Herren - Farbe & Grauhaarkaschierung
+a. Herren - Färben (1 Std. 5 Min.)
+b. Herren - Färben, Schneiden & Styling (1 Std. 30 Min.)
+
+für Kinder:
+1. Kinder - Haarschnitte & Stylings
+a. Mädchen - Haarschnitt (bis 16 Jahre) (20 Min.)
+b. Jungen - Haarschnitt (bis 16 Jahre) (20 Min)
+
+
+
+
+ADMIN:
+
+Für die Admin Seite bitte zeige die Daten in dem Kalender in mehrere Ansichten genau wie Teams von Microsoft.
+1. Z. B. Alle Termine für einen Tag wie Blöcke in dem Kalender 
+2. Oder alle Tage der Woche anzeigen und mit Blöcke der Termine  pro Tag.
+
+3. Auch eine Ansicht anbieten, welche Für Smartphones als Default ist: Kacheln von Terminen mit alle der angegebenen Daten.
+
+
+Bei dem 1. Und zwei sollte nur Paar Daten auf dem Blöcke angezeigt werden und mit einem Klick auf dem Termin sollte ein Dialog mit allen Daten angezeigt werden.
+
+Also dem Admin sollen wir die Möglichkeit geben, seine Termine zu stornieren oder auf erledigt machen.
+
+Ich werde im Backend Teil für admin nur die Termine der letzten drei Monaten und nächsten drei Monaten anzeigen.
+
+
+
+Kannst du mir bitte den Code schritt für Schritt für die Oberflächen erzeugen und bitte sich an meinem Styling orientieren und dark/Light Modus und die Mehrsprachigkeit also Deutsch, Englisch und Arabisch
+
+
+
+
+## **Backend** ##
+jetzt möchte ich meine API-Endpunkte für die Admin Seite also, um die Termine abzufragen. 
+Ich habe ja eine Nextjs anwendung, wie du es kennst und ich möchte meine API bauen und und später mit einer Datenbank knüpfen also nicht jetzt.
+
+ich würde folgende Struktur haben:
+1. Controller
+2. Models Also DTO-Klassen für Frontend
+3. Interfaces
+4. Services
+5. Models also Ts Klassen für Datenbank

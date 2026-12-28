@@ -39,6 +39,17 @@ export default function Header() {
   const navLinks = [
     { name: t("header.home"), href: "/" },
     { name: t("header.services"), href: "/#services" },
+    {
+      name:
+        t("header.booking") !== "header.booking"
+          ? t("header.booking")
+          : locale === "ar"
+          ? "حجز موعد"
+          : locale === "en"
+          ? "Book"
+          : "Termin",
+      href: "/termin",
+    },
     { name: t("header.gallery"), href: "/galerien" },
     { name: t("header.contact"), href: "/kontakt" },
   ];
@@ -52,6 +63,7 @@ export default function Header() {
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/" && activeHash === "";
     if (href === "/#services") return activeHash === "#services";
+    if (href === "/termin" && pathname === "/meine-termine") return true;
     return pathname === href;
   };
 
@@ -93,15 +105,14 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, idx) => {
-            const rawHref = idx === 0 ? "/" : idx === 1 ? "/#services" : idx === 2 ? "/galerien" : "/kontakt";
-            const active = isActive(rawHref);
-            const isServices = rawHref === "/#services";
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            const isServices = link.href === "/#services";
 
             return isServices ? (
               <a
                 key={link.name}
-                href={rawHref}
+                href={link.href}
                 onClick={handleServicesClick}
                 className={`relative py-2 text-[13.5px] font-medium tracking-wide transition-colors group cursor-pointer
                   ${isOverHero ? (active ? "text-white" : "text-white/70 hover:text-white") : "text-black dark:text-white"}`}
@@ -114,7 +125,7 @@ export default function Header() {
             ) : (
               <Link
                 key={link.name}
-                href={rawHref}
+                href={link.href}
                 className={`relative py-2 text-[13.5px] font-medium tracking-wide transition-colors group
                   ${isOverHero ? (active ? "text-white" : "text-white/70 hover:text-white") : "text-black dark:text-white"}`}
               >
@@ -252,14 +263,16 @@ export default function Header() {
       {isOpen && (
         <div className="md:hidden absolute top-[68px] inset-x-3 bg-white dark:bg-neutral-900 rounded-[24px] p-2 shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-black/5 dark:border-white/10">
           {navLinks.map((link, idx) => {
-            const rawHref = idx === 0 ? "/" : idx === 1 ? "/#services" : idx === 2 ? "/galerien" : "/kontakt";
+  /*           const rawHref = idx === 0 ? "/" : idx === 1 ? "/#services" : idx === 2 ? "/galerien" : "/kontakt";
             const active = isActive(rawHref);
-            const isServices = rawHref === "/#services";
+            const isServices = rawHref === "/#services"; */
+            const active = isActive(link.href);
+            const isServices = link.href === "/#services";
 
             return isServices ? (
               <a
                 key={link.name}
-                href={rawHref}
+                href={link.href}
                 onClick={handleServicesClick}
                 className={`relative flex items-center px-5 py-3.5 text-[15px] font-medium rounded-full transition cursor-pointer ${active ? "text-black dark:text-white bg-black/[0.04] dark:bg-white/[0.06]" : "text-black/70 dark:text-white/70"}`}
               >
@@ -271,7 +284,7 @@ export default function Header() {
             ) : (
               <Link
                 key={link.name}
-                href={rawHref}
+                href={link.href}
                 onClick={() => setIsOpen(false)}
                 className={`relative flex items-center px-5 py-3.5 text-[15px] font-medium rounded-full transition ${active ? "text-black dark:text-white bg-black/[0.04] dark:bg-white/[0.06]" : "text-black/70 dark:text-white/70"}`}
               >
